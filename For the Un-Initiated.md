@@ -1,5 +1,3 @@
-# For the Un-Initiated
-
 Many musicians, producers and sound engineers in particular, encounter the same problem when working with audio. They have a large collection of samples, loops and one shots that they have collected over years. These samples are often stored in a variety of different locations, formats and file types. This makes it difficult to find the right sample when you need it, and can lead to frustration and wasted time.  
 
 In some roles, this frustration is amplified- for example; samplemakers are a subset of producers that create melodic samples to be re-interpreted for a host of derivative works. However, this means that a given piece of audio could be applicable to a wide variety of genres, styles and contexts. This is a powerful advantage for a samplemaker, but it also means that the sample may be applicable to a variety of contexts.  
