@@ -67,7 +67,7 @@ At this time, it does not *do* anything with generated audio fingerprints, imple
 - Audio Player for previewing files
 - Command handlers
 
-## What's not done?
+### What's not done?
 
 - Fingerprint similarity searching & mapping
 - File conversion and compression functions
