@@ -16,6 +16,10 @@ All vernacular of producers experience similar flavors of this problem. Whether 
 
 Repostudio aims to be an audio management and organizatial tool that takes after version control softwares like GitHub desktop. The basic idea is that you can create a "repository" of audio files, and then use that repository to track and manage the metadata, encodings, recipients, and locations of a bucket of files without having to actually create duplicates or do manual conversions. This solution takes a lot of legwork out of the process of managing audio files, and allows musicians to focus primarily on the music. 
 
+> ![Creating a Repository](https://github.com/JohnKearney1/repostudio/blob/main/assets/Creating-Repo.gif?raw=true)
+> Creating a repository in Repostudio
+
+
 For example: 
 
 - Have a client that needs synth-based pop samples in a specific format? No problem! Repostudio allows you to search embedded metadata, then convert, compress and bundle selected files into a single archive.  
@@ -23,19 +27,22 @@ For example:
 
 The idea with Repostudio is to store references to files in a database, in lieu of duplicating them to a static folder (which wastes space). Repo studio watches tracked directories or folders on the user's system, and updates a cache database anytime something changes with a file. This also means that any location accessible to the user as a directory or network address can be used within a repository, including cloud storage solutions like Google Drive, Dropbox, or OneDrive.  
 
-I've elected to use the Tauri framework for this project, which allows me to build a cross-platform desktop application using web technologies. This means that I can use the same codebase for two major operating systems (Windows, MacOS), and it will work on any system that supports Tauri (including android or linux, if I choose to build them). Furthermore, the rust backend is extremely memory efficient, which results in a very small application size (`v0.1.6` < 6mb), and we don't deal with resource hogging problems that are common with Electron-based applications. More free space and memory means blazing fast performance, and a better experience for the user.
+> ![Editing Metadata](https://github.com/JohnKearney1/repostudio/blob/main/assets/Editing-Meta.gif?raw=true)
+> Editing metadata in Repostudio with custom tags & using the built-in audio player
+
+I've elected to use the Tauri framework for this project, which allows me to build a cross-platform desktop application using web technologies. This means that I can use the same codebase for two major operating systems (Windows, MacOS), and it will work on any system that supports Tauri (including android or linux, if I choose to build them). Furthermore, the rust backend is extremely memory efficient, which results in a very small executable size (`v0.1.6` < 6mb), and we don't deal with resource hogging problems that are common with Electron-based applications. More free space and memory means blazing fast performance, and a better experience for the user.
 
 ## This doesn't exist already?
 
 **Plainly, no.**  
 
-There are a *variety* of audio management tools out there, but none quite cater to the actual workflow of a producer. Most of the tools bottleneck at the point of audio management, and do not allow for the same level of flexibility and control that a producer needs.  
+There are a *variety* of audio management tools out there, but none quite cater to the actual workflow of audio professionals. Most of the tools bottleneck clients into their ecosystem, and do not allow for the same level of local flexibility and file control that producers and audio professionals require.  
 
 Even cursory searches for "audio version control", or "producer management software" yeild articles like [this one](https://www.sweetwater.com/sweetcare/articles/file-management-for-music-production/) that simply aim to help musicians learn how to organize a directory. This is a great start, but it does not address the actual problem of *managing* the files once they have a home.
 
 [GitHub](https://GitHub.com) would be great, except it has a hard limit on the size of files you can upload. Even a single 50mb wav file is too large for GitHub to handle; let alone hundreds or thousands. It also lacks the conversion, compression, previewing or tagging tools that are necessary for a producer to be able to work with a variety of different file types. Also, bottlenecks users into familiarity with GitHub (not something musicians want to learn just to manage some files).
 
-[Opus1.io](https://www.opus1.io/) and [Fons](https://fons.com/) are both great tools for managing audio files, but they are not designed for the specific needs of production based musicians. They are more focused on the management of music lessons, scheduling and payments. They lack the ability to deal with files in any meaningful way, and do not allow for the same level of flexibility and control that a producer needs. 
+[Opus1.io](https://www.opus1.io/) and [Fons](https://fons.com/) are both great tools for managing audio files, but they are not designed for the specific needs of production based musicians. They are more focused on the management of music lessons, scheduling and payments. They lack the ability to deal with local files in any meaningful way.
 
 [BeatStars](https://www.beatstars.com/) is a great platform for selling audio works, but does not deal with local file management in any way. It also acts as a bottleneck for the distribution of files.
 
@@ -43,7 +50,7 @@ Even cursory searches for "audio version control", or "producer management softw
 
 - **Producers**: Create repositories of beats and samples, and use that repository to track and manage the metadata, encodings, recipients, and locations of a bucket of files without having to actually create duplicates or do manual conversions. Fingerprinting and similarity searching helps identify derivative works, and allows for the easy management of multiple versions of a single work.
 
-- **Sound Designers**: Manage and track a variety of high-similarity files (ex. a folder of "snare" sound fx). View and understannd the similarities between files by charting them on a 2d similarity map. Use the built-in audio player to preview files, and use the built-in conversion tools to convert files to different formats or compress them for composition in large projects (TV, Movies etc.).
+- **Sound Designers**: Manage and track a variety of high-similarity files (ex. a folder of "snare" sound fx). View and understand the similarities between files by charting them on a 2d similarity map. Use the built-in audio player to preview files, and use the built-in conversion tools to convert files to different formats or compress them for composition in large projects (TV, Movies etc.).
 
 - **Studio Managers**: Use a central computer to manage and track the files of multiple connected computers within a studio. Export and bundle files for clients who rent studio space and use the studio's equipment. Allows fast delivery of files to clients, and allows for the easy management of multiple versions of a single work.
 
@@ -75,19 +82,20 @@ At this time, it does not *do* anything with generated audio fingerprints, imple
 - Automated testing
 - Code signing and notarization for *either* OS
 - Functional settings operations
-- In-Application event logging and history
+- In-Application event logging and revision history
 - File recipient tracking
 - Auto-Updating
+- Shared workspaces for multiple users (websocket servers / content lakes)
 
 ## My Background
 
-My name is John Kearney, I'm a CS student and producer. I have been playing and studying music for well over a decade, and producing professionally since 2019. I am a billboard charting producer, Ivor Novello nominated composer, and am a signed vendor with a variety of artists and labels including [Warner Music](https://www.warner.com/), [Sony Music](https://www.sonymusic.com/), [Universal Music](https://www.universalmusic.com/), [Atlantic Records](https://www.atlanticrecords.com/), [Columbia Records](https://www.columbiarecords.com/), [Republic Records](https://www.republicrecords.com/) and [Warner Chappell Music](https://www.warnerchappell.com/). 
+My name is John Kearney, I'm a CS student and producer. I have been playing and studying music for well over a decade, and producing professionally since 2019. I am a billboard charting producer, Ivor Novello nominated composer, and member of the [BMI](https://www.bmi.com/) preformance rights organization. Additionally, I am a signed vendor with a variety of labels including [Warner Music](https://www.warner.com/), [Sony Music](https://www.sonymusic.com/), [Universal Music](https://www.universalmusic.com/), [Atlantic Records](https://www.atlanticrecords.com/), [Columbia Records](https://www.columbiarecords.com/), [Republic Records](https://www.republicrecords.com/) and [Warner Chappell Music](https://www.warnerchappell.com/). 
 
 I have been under production management at Goodbiz MGMT for two years, and primarily work to create samples that are used in derivative works for TV and film (SYNC placements) and directly with artists in the Rap, R&B, Jazz and Pop genres. 
 
-I have a background in computer science, and have been programming as a hobby for ~8 years. I am largely self-taught, and have worked on a variety of projects in the past including web applications, fiduciary tools, and a variety of other projects. I began this project for selfish reasons (I need to use it) but believe it could be useful to a host of other producers and musicians.
+I have a background in computer science, and have been programming as a hobby for ~8 years. I am largely self-taught, and have worked on a eccentric collection of projects including web applications, fiduciary tools, and many more. I began this project for selfish reasons (I need to use it) but believe it could be useful to a host of other producers and musicians.
 
-I am currently working on this project in my spare time, and am hoping to have a functional version of the software by the end of 2025.
+I am currently working on this project in my spare time, and am hoping to have a functional version of the software with at least 50% test coverage by the end of 2025.
 
 - [Production Credits (Incomplete)](https://genius.com/artists/John-kearney)  
 - [Website](https://www.kearneyjohn.com/)
