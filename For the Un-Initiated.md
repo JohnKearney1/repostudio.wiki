@@ -12,9 +12,9 @@ Now, let's exaserbate the problem even more:
 
 All vernacular of producers experience similar flavors of this problem. Whether you are a samplemaker, sound designer, studio engineer, or a studio manager, you have likely encountered the same problem.
 
-## What is Repostudio?  
+## What is this software?  
 
-Repostudio aims to be an audio management and organizatial tool that takes after version control softwares like GitHub desktop. The basic idea is that you can create a "repository" of audio files, and then use that repository to track and manage the metadata, encodings, recipients, and locations of a bucket of files without having to actually create duplicates or do manual conversions. This solution takes a lot of legwork out of the process of managing audio files, and allows musicians to focus primarily on the music. 
+Repostudio aims to be an audio management and organizatial tool that takes after version control softwares like GitHub desktop. The basic idea is that you can create a (local) "repository" of audio files, and then use that repository to track and manage the metadata, encodings, recipients, and locations of a bucket of files without having to actually create duplicates or do manual conversions. This solution takes a lot of legwork out of the process of managing audio files, and *finding* audio files. 
 
 > ![Creating a Repository](https://github.com/JohnKearney1/repostudio/blob/main/assets/Creating-Repo.gif?raw=true)
 > Creating a repository in Repostudio
@@ -23,14 +23,14 @@ Repostudio aims to be an audio management and organizatial tool that takes after
 For example: 
 
 - Have a client that needs synth-based pop samples in a specific format? No problem! Repostudio allows you to search embedded metadata, then convert, compress and bundle selected files into a single archive.  
-- Need to scan your downloaded files to see if any contain portions of a specific sample? Repostudio will be able to automatically compare the audio fingerprints of all the files in your repository, and display a similarity map with confidence scores!
+- Need to scan your downloaded files to see if any contain portions of a specific sample? Repostudio will (eventually) be able to automatically compare the audio fingerprints of all the files in your repository, and display a similarity map with confidence scores.
 
 The idea with Repostudio is to store references to files in a database, in lieu of duplicating them to a static folder (which wastes space). Repo studio watches tracked directories or folders on the user's system, and updates a cache database anytime something changes with a file. This also means that any location accessible to the user as a directory or network address can be used within a repository, including cloud storage solutions like Google Drive, Dropbox, or OneDrive.  
 
 > ![Editing Metadata](https://github.com/JohnKearney1/repostudio/blob/main/assets/Editing-Meta.gif?raw=true)
 > Editing metadata in Repostudio with custom tags & using the built-in audio player
 
-I've elected to use the Tauri framework for this project, which allows me to build a cross-platform desktop application using web technologies. This means that I can use the same codebase for two major operating systems (Windows, MacOS), and it will work on any system that supports Tauri (including android or linux, if I choose to build them). Furthermore, the rust backend is extremely memory efficient, which results in a very small executable size (`v0.1.6` < 6mb), and we don't deal with resource hogging problems that are common with Electron-based applications. More free space and memory means blazing fast performance, and a better experience for the user.
+I've elected to use the Tauri framework for this project, which allows me to build a cross-platform desktop application using React / Typescript. This means that I can use the same codebase for two major operating systems (Windows, MacOS), and it will work on any system that supports Tauri. Furthermore, the rust backend is extremely memory efficient, which results in a very small executable size (`v0.1.6` < 6mb), and I don't deal with resource hogging problems that are common with Electron-based applications. More free space and memory means faster performance, and a better experience for the user.
 
 ## This doesn't exist already?
 
@@ -42,7 +42,7 @@ Even cursory searches for "audio version control", or "producer management softw
 
 [GitHub](https://GitHub.com) would be great, except it has a hard limit on the size of files you can upload. Even a single 50mb wav file is too large for GitHub to handle; let alone hundreds or thousands. It also lacks the conversion, compression, previewing or tagging tools that are necessary for a producer to be able to work with a variety of different file types. Also, bottlenecks users into familiarity with GitHub (not something musicians want to learn just to manage some files).
 
-[Opus1.io](https://www.opus1.io/) and [Fons](https://fons.com/) are both great tools for managing audio files, but they are not designed for the specific needs of production based musicians. They are more focused on the management of music lessons, scheduling and payments. They lack the ability to deal with local files in any meaningful way.
+[Opus1.io](https://www.opus1.io/) and [Fons](https://fons.com/) are both great tools for music management, but they are not designed for the specific needs of production based musicians. They are more focused on the management of music lessons, scheduling and payments. They lack the ability to deal with local files in any meaningful way.
 
 [BeatStars](https://www.beatstars.com/) is a great platform for selling audio works, but does not deal with local file management in any way. It also acts as a bottleneck for the distribution of files.
 
@@ -58,9 +58,8 @@ Even cursory searches for "audio version control", or "producer management softw
 
 As of now, It's a glorified metadata editor with some helpful search and organizational components. It generates and stores metadata, locations, and fingerprints for each file and each repository in a local database.  
 
-> [`Release v1.0.6`](https://github.com/JohnKearney1/repostudio/releases/tag/v0.1.6)
+> [`Latest Release`](https://github.com/JohnKearney1/repostudio/releases/latest)
 
-At this time, it does not *do* anything with generated audio fingerprints, implement auto-mailing functions, bundling, or conversions.  
 
 ### What's done?
 
@@ -73,19 +72,21 @@ At this time, it does not *do* anything with generated audio fingerprints, imple
 - UI for managing repositories and files
 - Audio Player for previewing files
 - Command handlers
+- File bundling and compression
+- Basic file conversion (wav, mp3, ogg, flac, aac)
+- Internal updating via GitHub releases
+- Functional settings operations
+- Application themes
+- In-Application event logging and revision history
 
 ### What's not done?
 
+- Renaming (prefix, suffix, find and replace)
 - Fingerprint similarity searching & mapping
-- File conversion and compression functions
-- Bundling and auto-mailing functions
+- Contact lists and recipient tracking
+- Auto-mailing functions / gmail integration
 - Automated testing
-- Code signing and notarization for *either* OS
-- Functional settings operations
-- In-Application event logging and revision history
-- File recipient tracking
-- Auto-Updating
-- Shared workspaces for multiple users (websocket servers / content lakes)
+- Shared workspaces for multiple users (websocket servers / content lakes) (may not implement this)
 
 ## My Background
 
@@ -97,5 +98,4 @@ I have a background in computer science, and have been programming as a hobby fo
 
 I am currently working on this project in my spare time, and am hoping to have a functional version of the software with at least 50% test coverage by the end of 2025.
 
-- [Production Credits (Incomplete)](https://genius.com/artists/John-kearney)  
 - [Website](https://www.kearneyjohn.com/)
